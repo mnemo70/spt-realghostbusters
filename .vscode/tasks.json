@@ -1,0 +1,28 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "process",
+			"command": "${config:amiga-assembly.binDir}/vasmm68k_mot",
+			"windows": {
+				"command": "D:/Dev/vasm/vasmm68k_mot.exe"
+			},
+			"args": [
+				"-m68000",
+				"-Fhunkexe",
+				"-kick1hunks",
+				//"-linedebug",
+				"-nosym",
+				"-o",
+				"uae/dh0/SPT-TheRealGhostbusters",
+				"SPT-TheRealGhostbusters.asm"
+				],
+			"problemMatcher": [],
+			"label": "amigaassembly: build",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		}
+	]
+}

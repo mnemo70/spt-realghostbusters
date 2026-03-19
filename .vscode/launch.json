@@ -1,0 +1,79 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "winuae",
+            "request": "launch",
+            "name": "WinUAE Debug (A500)",
+            "stopOnEntry": false,
+            "serverName": "localhost",
+            "serverPort": 2345,
+            "startEmulator": true,
+            "trace": false,
+            "exceptionMask": 60,
+            "emulatorStartDelay": 1500,
+            "emulator": "${workspaceFolder}/bin/winuae.exe",
+            "emulatorWorkingDir": "${workspaceFolder}/bin",
+            "program": "${workspaceFolder}/uae/dh0/SPT-TheRealGhostbusters",
+            "options": [
+                "-s",
+                "quickstart=a500,2",
+                "-s",
+                "filesystem=rw,dh0:${workspaceFolder}\\uae\\dh0",
+                "-s",
+                "debugging_trigger=SYS:SPT-TheRealGhostbusters",
+                "-s",
+                "debugging_features=gdbserver",
+                "-s",
+                "kickstart_rom_file=D:/Emu/Amiga/01_Roms/amiga-os-130.rom",
+                "-s",
+                "chipmem_size=2",
+                "-s",
+                "bogomem_size=0",
+                "-s",
+                "sound_stereo_separation=2"
+            ],
+            "preLaunchTask": "amigaassembly: build"
+        },
+        {
+            "type": "vamiga",
+            "request": "launch",
+            "name": "vAmiga: OCS 512k + 512k Slow",
+            "program": "${workspaceFolder}/uae/dh0/SPT-TheRealGhostbusters",
+            "fastLoad": true,
+            "stopOnEntry": true,
+            "preLaunchTask": "amigaassembly: build",
+            "emulatorOptions": {
+                "kickstartRomPath": "D:/Emu/Amiga/01_Roms/amiga-os-130.rom",
+                "chipRam": "512k",
+                "slowRam": "512k",
+                "fastRam": "0",
+                "agnusRevision": "OCS",
+                "deniseRevision": "OCS",
+                "blitterAccuracy": 2,
+                "cpuRevision": "68000",
+                "cpuSpeed": "7MHz"
+            }
+        },
+        {
+            "type": "vamiga",
+            "request": "launch",
+            "name": "vAmiga: OCS 1024k",
+            "program": "${workspaceFolder}/uae/dh0/SPT-TheRealGhostbusters",
+            "fastLoad": true,
+            "stopOnEntry": true,
+            "preLaunchTask": "amigaassembly: build",
+            "emulatorOptions": {
+                "kickstartRomPath": "D:/Emu/Amiga/01_Roms/amiga-os-130.rom",
+                "chipRam": "1M",
+                "slowRam": "0",
+                "fastRam": "0",
+                "agnusRevision": "OCS",
+                "deniseRevision": "OCS",
+                "blitterAccuracy": 2,
+                "cpuRevision": "68000",
+                "cpuSpeed": "7MHz"
+            }
+        }
+    ]
+}
